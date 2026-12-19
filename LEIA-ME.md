@@ -16,6 +16,7 @@ https://github.com/Mmvlp94/meia-noite-eq/releases/latest/download/MeiaNoiteEQ-VS
 
 ## Dicas
 
+- No gráfico: arraste os pontos (HP, L, 1, 2, H, LP) para mudar frequência e ganho; duplo clique zera o ganho (no HP/LP liga e desliga); a roda do mouse em cima dos pontos 1 e 2 muda o Q. Arrastar o HP ou o LP desligado liga o filtro.
 - Duplo clique num knob de ganho volta para 0 dB.
 - Os filtros passa-altas e passa-baixas têm botão ON; desligados, não alteram o som.
 

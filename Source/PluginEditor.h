@@ -13,7 +13,26 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override { dirty = true; }
 
+    // edicao direto no grafico: arrastar pontos, duplo clique, roda do mouse
+    void mouseMove (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override;
+    void mouseDown (const juce::MouseEvent&) override;
+    void mouseDrag (const juce::MouseEvent&) override;
+    void mouseUp (const juce::MouseEvent&) override;
+    void mouseDoubleClick (const juce::MouseEvent&) override;
+    void mouseWheelMove (const juce::MouseEvent&, const juce::MouseWheelDetails&) override;
+
 private:
+    struct Point { const char* label; const char* freq; const char* gain; const char* q; const char* on; };
+    static const Point points[6];
+    juce::Point<float> pointPos (int i) const;
+    int pointAt (juce::Point<float> p) const;
+    void setParam (const char* id, float value);
+    void gesture (int i, bool begin);
+    double freqForX (float x) const;
+    double dbForY (float y) const;
+    int hovered = -1, dragging = -1;
+
     void parameterChanged (const juce::String&, float) override { dirty = true; }
     void timerCallback() override;
     void rebuild();
